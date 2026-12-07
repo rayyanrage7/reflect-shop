@@ -127,7 +127,7 @@ export default function PurchaseForm({ conditions: initialConditions, isAdmin }:
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded border border-slate-200 shadow-2xs p-6 space-y-6">
+    <form onSubmit={handleSubmit} className="bg-white rounded border border-slate-200 shadow-2xs p-4 sm:p-6 space-y-6">
       {error && (
         <div className="flex items-center gap-2 p-3 text-xs bg-red-50 text-red-700 border border-red-200 rounded">
           <AlertCircle className="w-4 h-4 shrink-0" />
@@ -432,7 +432,7 @@ export default function PurchaseForm({ conditions: initialConditions, isAdmin }:
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-sky-700 hover:bg-sky-800 disabled:opacity-50 text-white text-xs font-semibold rounded shadow-xs transition"
+          className="inline-flex w-full items-center justify-center gap-2 px-5 py-2.5 bg-sky-700 hover:bg-sky-800 disabled:opacity-50 text-white text-xs font-semibold rounded shadow-xs transition sm:w-auto"
         >
           {loading ? (
             <>

@@ -110,14 +110,14 @@ export default function StaffManagementClient({
   return (
     <div className="space-y-4">
       {/* Action Bar */}
-      <div className="bg-white p-4 rounded border border-slate-200 shadow-2xs flex justify-between items-center">
+      <div className="bg-white p-4 rounded border border-slate-200 shadow-2xs flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
           <span className="text-xs font-semibold text-slate-700">Total Registered Staff:</span>{' '}
           <strong className="text-xs text-slate-900">{staff.length}</strong>
         </div>
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold rounded shadow-xs transition"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-3.5 py-1.5 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold rounded shadow-xs transition"
         >
           <UserPlus className="w-3.5 h-3.5" />
           Create New Staff User
@@ -126,7 +126,8 @@ export default function StaffManagementClient({
 
       {/* Staff Table */}
       <div className="bg-white rounded border border-slate-200 shadow-2xs overflow-hidden">
-        <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
           <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
             <tr>
               <th className="px-4 py-3">Full Name</th>
@@ -192,7 +193,8 @@ export default function StaffManagementClient({
               </tr>
             ))}
           </tbody>
-        </table>
+          </table>
+        </div>
       </div>
 
       {/* Modal 1: Create Staff Account */}

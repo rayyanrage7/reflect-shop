@@ -19,9 +19,15 @@ import { Profile } from '@/types/database';
 interface SidebarProps {
   userProfile?: Profile | null;
   onLogout?: () => void;
+  mobileOpen?: boolean;
+  onClose?: () => void;
 }
 
-export default function Sidebar({ userProfile }: SidebarProps) {
+export default function Sidebar({
+  userProfile,
+  mobileOpen = false,
+  onClose,
+}: SidebarProps) {
   const pathname = usePathname();
 
   const navigation = [
@@ -38,7 +44,11 @@ export default function Sidebar({ userProfile }: SidebarProps) {
   }
 
   return (
-    <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col min-h-screen border-r border-slate-800">
+    <aside
+      className={`fixed inset-y-0 left-0 z-30 flex h-full w-72 flex-col overflow-y-auto border-r border-slate-800 bg-slate-900 text-slate-300 transition-transform md:sticky md:top-0 md:h-screen md:min-h-screen md:w-64 md:shrink-0 md:translate-x-0 ${
+        mobileOpen ? 'translate-x-0' : '-translate-x-full'
+      }`}
+    >
       {/* Brand Header */}
       <div className="h-16 flex items-center px-6 border-b border-slate-800 bg-slate-950/50">
         <div className="flex items-center gap-2">
@@ -69,6 +79,7 @@ export default function Sidebar({ userProfile }: SidebarProps) {
                   ? 'bg-sky-600 text-white font-semibold'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
+              onClick={onClose}
             >
               <Icon className="w-4 h-4 shrink-0" />
               <span>{item.name}</span>
@@ -82,6 +93,7 @@ export default function Sidebar({ userProfile }: SidebarProps) {
         <Link
           href="/track-repair"
           target="_blank"
+          onClick={onClose}
           className="flex items-center justify-between px-3 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors"
         >
           <span className="flex items-center gap-3">

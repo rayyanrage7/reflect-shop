@@ -125,7 +125,7 @@ export default function ReportsView({
           ))}
 
           {dateRange === 'custom' && (
-            <div className="flex items-center gap-2 pl-2">
+            <div className="flex flex-wrap items-center gap-2 pl-2">
               <input
                 type="date"
                 value={startDate}

@@ -396,7 +396,7 @@ export default function ServiceManagementView({ initialJobs }: ServiceManagement
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-slate-700 font-medium mb-1">
                     Customer Name <span className="text-red-500">*</span>
@@ -429,7 +429,7 @@ export default function ServiceManagementView({ initialJobs }: ServiceManagement
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-slate-700 font-medium mb-1">
                     Device Brand & Model <span className="text-red-500">*</span>
@@ -490,7 +490,7 @@ export default function ServiceManagementView({ initialJobs }: ServiceManagement
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
                   <label className="block text-slate-700 font-medium mb-1">Estimated Cost (₹)</label>
                   <input
@@ -651,7 +651,7 @@ export default function ServiceManagementView({ initialJobs }: ServiceManagement
             </div>
 
             <form onSubmit={handleEditDetails} className="p-6 space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="block text-slate-700 font-medium mb-1">Final Repair Cost (₹)</label>
                   <input
